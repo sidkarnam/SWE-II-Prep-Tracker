@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SWE II Prep Tracker</title>
+<meta name="claude:search" content="A personal interview-prep checklist for SWE II and Amazon SDE 2 roles. It tracks the Hello Interview system design course modules and the NeetCode 150 problems on a week-by-week plan ending July 31, 2027, with a catch-up button and a job search and application tracker. Similar to a study planner or habit tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf9f6;--card:#fff;--tx:#1f2328;--mu:#6b7280;--bd:#e3e1db;--ac:#2f6fed;--ok:#2e9d5b;--warn:#d9822b;--ez:#1f8a4c;--md:#a67c00;--hd:#d03b3b;--L:40%;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181c;--card:#1f2227;--tx:#e8e8e6;--mu:#9aa0a8;--bd:#32363c;--ac:#6b9bff;--ok:#4cc382;--warn:#f0a050;--ez:#4cc382;--md:#e8c547;--hd:#ff6b6b;--L:72%}}
+:root[data-theme="dark"]{--bg:#16181c;--card:#1f2227;--tx:#e8e8e6;--mu:#9aa0a8;--bd:#32363c;--ac:#6b9bff;--ok:#4cc382;--warn:#f0a050;--ez:#4cc382;--md:#e8c547;--hd:#ff6b6b;--L:72%}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:15px;margin:20px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.tabs{display:flex;gap:6px;margin:12px 0;overflow-x:auto}
+.tabs button,.btn{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer;white-space:nowrap}
+.tabs button.on,.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px}
+.stat b{font-size:20px;display:block}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+.warn{background:var(--card);border:1px solid var(--warn);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;margin:12px 0}
+.row{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-bottom:5px}
+.row input{margin-top:3px;width:18px;height:18px;flex:none}
+.row.d .t{text-decoration:line-through;color:var(--mu)}
+.row .t{flex:1}.row .w{font-size:12px;color:var(--mu);white-space:nowrap}
+.row a{color:var(--ac);text-decoration:none}
+.tag{font-size:11px;border:1px solid var(--bd);border-radius:6px;padding:0 5px;color:var(--mu);margin-left:4px}
+.tag.c,.tag.e,.tag.m,.tag.h{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}.tag.e{--c:var(--ez)}.tag.m{--c:var(--md)}.tag.h{--c:var(--hd)}
+details{margin-bottom:8px}summary{cursor:pointer;padding:8px 2px;font-weight:600}
+input[type=text],select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px;font:inherit;max-width:100%}
+.f{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}
+.links a{display:block;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:9px 10px;color:var(--ac);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>SWE II Prep Tracker</h1>
+<div class="mu">Hello Interview system design + NeetCode 150 · plan runs Dec 8, 2026 → Jul 31, 2027</div>
+<div class="tabs" id="tabs"></div>
+<div id="v"></div>
+</main>
+<script>
+const S=new Date(2026,11,8),END=new Date(2027,6,31),DAY=864e5,PW=32,TW=34;
+const SD=[["Orientation: Introduction and Delivery Framework",2],["Foundations: Networking, API Design, Data Modeling, Database Indexing",19],["Thinking in Scale: Caching, Sharding, Consistent Hashing, CAP, Numbers to Know",11],["Scaling Reads: Bitly, PostgreSQL, Redis, News Aggregator",15],["Scaling Writes: Kafka, Cassandra, Ad Click Aggregator",16],["Real-time Updates: FB Live Comments, WhatsApp",12],["Dealing with Contention: Ticketmaster, Online Auction",7],["Multi-step Processes: Notification System, Payment System",9],["Handling Large Blobs: Dropbox, YouTube",6],["Managing Long Running Tasks: LeetCode, Web Crawler",7],["Proximity-Based Services: Yelp, Uber",9],["Final Designs: FB News Feed, Metrics Monitoring",11]];
+const CATS=[["Arrays & Hashing","Contains Duplicate|Valid Anagram|Two Sum|Group Anagrams|Top K Frequent Elements|Encode and Decode Strings|Product of Array Except Self|Valid Sudoku|Longest Consecutive Sequence"],
+["Two Pointers","Valid Palindrome|Two Sum II|3Sum|Container With Most Water|Trapping Rain Water"],
+["Sliding Window","Best Time to Buy and Sell Stock|Longest Substring Without Repeating Characters|Longest Repeating Character Replacement|Permutation in String|Minimum Window Substring|Sliding Window Maximum"],
+["Stack","Valid Parentheses|Min Stack|Evaluate Reverse Polish Notation|Generate Parentheses|Daily Temperatures|Car Fleet|Largest Rectangle in Histogram"],
+["Binary Search","Binary Search|Search a 2D Matrix|Koko Eating Bananas|Find Minimum in Rotated Sorted Array|Search in Rotated Sorted Array|Time Based Key-Value Store|Median of Two Sorted Arrays"],
+["Linked List","Reverse Linked List|Merge Two Sorted Lists|Reorder List|Remove Nth Node From End of List|Copy List with Random Pointer|Add Two Numbers|Linked List Cycle|Find the Duplicate Number|LRU Cache|Merge k Sorted Lists|Reverse Nodes in k-Group"],
+["Trees","Invert Binary Tree|Maximum Depth of Binary Tree|Diameter of Binary Tree|Balanced Binary Tree|Same Tree|Subtree of Another Tree|Lowest Common Ancestor of a BST|Binary Tree Level Order Traversal|Binary Tree Right Side View|Count Good Nodes in Binary Tree|Validate Binary Search Tree|Kth Smallest Element in a BST|Construct Binary Tree from Preorder and Inorder Traversal|Binary Tree Maximum Path Sum|Serialize and Deserialize Binary Tree"],
+["Heap / Priority Queue","Kth Largest Element in a Stream|Last Stone Weight|K Closest Points to Origin|Kth Largest Element in an Array|Task Scheduler|Design Twitter|Find Median from Data Stream"],
+["Backtracking","Subsets|Combination Sum|Permutations|Subsets II|Combination Sum II|Word Search|Palindrome Partitioning|Letter Combinations of a Phone Number|N-Queens"],
+["Tries","Implement Trie|Design Add and Search Words Data Structure|Word Search II"],
+["Graphs","Number of Islands|Max Area of Island|Clone Graph|Walls and Gates|Rotting Oranges|Pacific Atlantic Water Flow|Surrounded Regions|Course Schedule|Course Schedule II|Redundant Connection|Number of Connected Components in an Undirected Graph|Graph Valid Tree|Word Ladder"],
+["Advanced Graphs","Reconstruct Itinerary|Min Cost to Connect All Points|Network Delay Time|Swim in Rising Water|Alien Dictionary|Cheapest Flights Within K Stops"],
+["1-D Dynamic Programming","Climbing Stairs|Min Cost Climbing Stairs|House Robber|House Robber II|Longest Palindromic Substring|Palindromic Substrings|Decode Ways|Coin Change|Maximum Product Subarray|Word Break|Longest Increasing Subsequence|Partition Equal Subset Sum"],
+["2-D Dynamic Programming","Unique Paths|Longest Common Subsequence|Best Time to Buy and Sell Stock with Cooldown|Coin Change II|Target Sum|Interleaving String|Longest Increasing Path in a Matrix|Distinct Subsequences|Edit Distance|Burst Balloons|Regular Expression Matching"],
+["Greedy","Maximum Subarray|Jump Game|Jump Game II|Gas Station|Hand of Straights|Merge Triplets to Form Target Triplet|Partition Labels|Valid Parenthesis String"],
+["Intervals","Insert Interval|Merge Intervals|Non-overlapping Intervals|Meeting Rooms|Meeting Rooms II|Minimum Interval to Include Each Query"],
+["Math & Geometry","Rotate Image|Spiral Matrix|Set Matrix Zeroes|Happy Number|Plus One|Pow(x, n)|Multiply Strings|Detect Squares"],
+["Bit Manipulation","Single Number|Number of 1 Bits|Counting Bits|Reverse Bits|Missing Number|Sum of Two Integers|Reverse Integer"]];
+const DIF=["EEEMMMMMM", "EMMMH", "EMMMHH", "EMMMMMH", "EMMMMMH", "EEMMMMEMMHH", "EEEEEEMMMMMMMHH", "EEMMMMH", "MMMMMMMMH", "MMH", "MMMMMMMMMMMMH", "HMMHHM", "EEMMMMMMMMMM", "MMMMMMHHMHH", "MMMMMMMM", "MMMEMH", "MMMEEMMM", "EEEEEMM"];
+const PAL=[[20,50,-6],[28,90,0],[165,75,-8],[182,90,-4],[198,90,6],[218,85,0],[232,70,8],[245,75,-2],[258,70,8],[270,70,0],[282,60,8],[295,75,-2],[308,80,0],[320,80,8],[333,85,0],[342,75,8],[215,25,0],[225,60,-12]];
+const catC=i=>{const [h,s,l]=PAL[(i*7)%18];return `hsl(${h} ${s}% calc(var(--L) + ${l}%))`},SDC="hsl(0 0% calc(var(--L) + 4%))";
+const items=[];SD.forEach(([t,w],i)=>items.push({id:"s"+i,t,w,k:"sd",p:(i+.5)/SD.length}));
+let j=0;CATS.forEach(([c,s],ci)=>s.split("|").forEach((n,ni)=>{const d=DIF[ci][ni];items.push({id:"d"+j,t:n,c,ci,d,w:{E:1,M:3,H:5}[d],k:"dsa",p:(j+.5)/150});j++}));
+items.sort((a,b)=>a.p-b.p);
+const byId={};items.forEach(i=>byId[i.id]=i);
+let st={};try{st=JSON.parse(localStorage.getItem("swe2prep"))||{}}catch(e){}
+st.done=st.done||{};st.jobs=st.jobs||[];st.loc=st.loc||"Seattle, WA";st.role=st.role||"Software Engineer II";
+const save=()=>{try{localStorage.setItem("swe2prep",JSON.stringify(st))}catch(e){}};
+function replan(from){const inc=items.filter(i=>!st.done[i.id]);const W=inc.reduce((a,i)=>a+i.w,0);const to=Math.floor((Date.now()-S)/DAY),d0=Math.max(from*7,Math.min(Math.max(to,0),PW*7-1)),n=PW*7-d0;let c=0;st.plan=st.plan||{};st.tgt=st.tgt||{};inc.forEach(i=>{const d=d0+Math.min(n-1,Math.floor((c+i.w/2)/W*n));st.tgt[i.id]=d;st.plan[i.id]=Math.floor(d/7);c+=i.w})}
+if(!st.plan||st.v!==4){replan(Math.min(Math.max(Math.floor((Date.now()-S)/(7*DAY)),0),PW-1));st.v=4;save()}
+const cw=()=>Math.min(Math.max(Math.floor((Date.now()-S)/(7*DAY)),0),TW-1);
+const fmt=d=>d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const wd=w=>fmt(new Date(S.getTime()+w*7*DAY));
+const tg=i=>new Date(S.getTime()+(st.tgt&&st.tgt[i.id]!=null?st.tgt[i.id]:st.plan[i.id]*7)*DAY).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+let tab="plan",cf="",open=new Set();
+const done=i=>!!st.done[i.id];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function row(i){const lk=i.k==="dsa"?` <a href="https://leetcode.com/problemset/?search=${encodeURIComponent(i.t)}" target="_blank" rel="noopener">↗</a>`:"";
+return `<label class="row ${done(i)?"d":""}"><input type="checkbox" data-id="${i.id}" ${done(i)?"checked":""}><span class="t">${esc(i.t)}${lk}${i.k==="sd"?`<span class="tag c" style="--c:${SDC}">System design</span>`:`<span class="tag c" style="--c:${catC(i.ci)}">${i.c}</span><span class="tag ${i.d.toLowerCase()}">${{E:"Easy",M:"Medium",H:"Hard"}[i.d]}</span>`}</span><span class="w">Aim for ${tg(i)}</span></label>`}
+const pct=a=>a.length?Math.round(a.filter(done).length/a.length*100):0;
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+function plan(){const w=cw(),sd=items.filter(i=>i.k==="sd"),ds=items.filter(i=>i.k==="dsa");
+const behind=items.filter(i=>!done(i)&&st.plan[i.id]<w);
+const left=Math.max(0,Math.ceil((END-Date.now())/DAY));
+let h=`<div class="stats"><div class="stat"><b>${pct(items)}%</b>overall${bar(pct(items))}</div><div class="stat"><b>${ds.filter(done).length}/150</b>NeetCode${bar(pct(ds))}</div><div class="stat"><b>${sd.filter(done).length}/12</b>System design${bar(pct(sd))}</div><div class="stat"><b>${left}</b>days to Jul 31<div class="mu">${w<PW?"Week "+(w+1)+" of "+PW:"Buffer: mocks and review"}</div></div></div>`;
+if(behind.length)h+=`<div class="warn"><b>${behind.length} item${behind.length>1?"s":""} behind schedule.</b><div class="mu">Catch up re-spreads everything unfinished evenly across the remaining weeks, so nothing piles up. Completed work is untouched.</div><div class="f">${cf==="c"?`<b>Are you sure?</b> <span class="mu">This re-plans every unfinished item.</span><button class="btn pri" data-act="catch">Yes, re-plan</button><button class="btn" data-act="cancel">Cancel</button>`:`<button class="btn pri" data-act="catch">Catch me up</button>`}</div></div>`;
+else h+=`<div class="warn" style="border-color:var(--ok)"><b>You’re on track.</b> <span class="mu">Nothing is overdue. You can still rebalance what’s left at any time.</span><div class="f">${cf==="c"?`<b>Are you sure?</b> <span class="mu">This re-plans every unfinished item.</span><button class="btn pri" data-act="catch">Yes, re-plan</button><button class="btn" data-act="cancel">Cancel</button>`:`<button class="btn pri" data-act="catch">Catch me up</button>`}</div></div>`;
+const sec=(t,a,n)=>a.length?`<h2>${t} <span class="mu">${n||""}</span></h2>`+a.map(row).join(""):"";
+h+=sec("Overdue",behind,"oldest first");
+h+=sec("This week",items.filter(i=>st.plan[i.id]===w&&!behind.includes(i)),`${wd(w)} – ${fmt(new Date(S.getTime()+(w*7+6)*DAY))}`);
+h+=sec("Next week",items.filter(i=>st.plan[i.id]===w+1),"preview");
+if(w>=PW)h+=`<div class="warn"><b>Final stretch.</b> Use the last weeks for mock interviews, behavioral stories (Amazon Leadership Principles), and re-doing problems you missed.</div>`;
+h+=`<h2>Reserved</h2><div class="mu">The last two weeks (Jul 20 – Jul 31) are left open on purpose for mock interviews, behavioral prep, and review. Plan load is roughly 5 hours a week.</div>`;
+h+=`<div class="f" style="margin-top:20px">${cf==="r"?`<b>Are you sure?</b> <span class="mu">This erases all progress and rebuilds the plan.</span><button class="btn pri" data-act="reset">Yes, reset</button><button class="btn" data-act="cancel">Cancel</button>`:`<button class="btn" data-act="reset">Reset everything</button>`}</div>`;return h}
+function sdv(){return `<div class="mu">Module headers from the course page. Lesson detail will be added once content is accessible.</div><h2>Hello Interview course ${bar(pct(items.filter(i=>i.k==="sd")))}</h2>`+items.filter(i=>i.k==="sd").sort((a,b)=>+a.id.slice(1)-+b.id.slice(1)).map(row).join("")}
+function dsv(){return `<h2>NeetCode 150 ${bar(pct(items.filter(i=>i.k==="dsa")))}</h2>`+CATS.map(([c],ci)=>{const a=items.filter(i=>i.c===c);return `<details data-c="${esc(c)}" ${open.has(c)?"open":""}><summary><span style="color:${catC(ci)}">●</span> ${esc(c)} <span class="mu">${a.filter(done).length}/${a.length}</span></summary>${a.map(row).join("")}</details>`}).join("")}
+function full(){const w=cw();if(!full.i){full.i=1;open.add("wk"+w)}
+let h=`<div class="mu">Every week of the plan with its target dates. Dates are soft targets, and Catch me up re-spreads the unfinished items.</div>`;
+for(let k=0;k<PW;k++){const a=items.filter(i=>st.plan[i.id]===k),dn=a.filter(done).length;
+h+=`<details data-c="wk${k}" ${open.has("wk"+k)?"open":""}><summary>Week ${k+1} · ${wd(k)} – ${fmt(new Date(S.getTime()+(k*7+6)*DAY))} <span class="mu">${a.length} items · ${dn} done${k===w?" · this week":""}</span></summary>${a.map(row).join("")||`<div class="mu">Nothing scheduled.</div>`}</details>`}
+return h+`<h2>Held open</h2><div class="mu">${PW===TW-1?"Week "+TW:"Weeks "+(PW+1)+"–"+TW} (${wd(PW)} – ${fmt(END)}) are left free for mock interviews, behavioral prep, and review.</div>`}
+function jobs(){const q=encodeURIComponent(st.role),l=encodeURIComponent(st.loc);
+const L=[["LinkedIn · past week",`https://www.linkedin.com/jobs/search/?keywords=${q}&location=${l}&f_TPR=r604800&sortBy=DD`],["Indeed · past 7 days",`https://www.indeed.com/jobs?q=${q}&l=${l}&fromage=7&sort=date`],["Amazon Jobs",`https://www.amazon.jobs/en/search?base_query=${encodeURIComponent("software development engineer II")}&loc_query=${l}&sort=recent`],["Google Careers",`https://www.google.com/about/careers/applications/jobs/results?q=${q}&location=${l}`],["Microsoft Careers",`https://jobs.careers.microsoft.com/global/en/search?q=${q}&lc=${l}&l=en_us&pg=1&pgSz=20&o=Recent`],["Wellfound (startups)",`https://wellfound.com/jobs?q=${q}`]];
+const stt=["Saved","Applied","Interviewing","Offer","Rejected"];
+return `<h2>Live job searches</h2><div class="mu">These open fresh, recency-filtered searches each time you click, so they’re always current. Skip anything that doesn’t fit once your resume is in.</div><div class="f"><select id="role" data-k="role">${["Software Engineer II","Software Development Engineer II","Backend Software Engineer","Full Stack Software Engineer","Software Engineer"].map(r=>`<option ${r===st.role?"selected":""}>${r}</option>`).join("")}</select><input type="text" id="loc" value="${esc(st.loc)}" placeholder="Location (or Remote)"></div><div class="links">${L.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}</div>
+<h2>Application tracker</h2><div class="f"><input type="text" id="jc" placeholder="Company"><input type="text" id="jr" placeholder="Role"><input type="text" id="ju" placeholder="Link (optional)"><button class="btn pri" data-act="addjob">Add</button></div>`+(st.jobs.length?st.jobs.map((x,n)=>`<div class="row"><span class="t"><b>${esc(x.c)}</b> · ${esc(x.r)} ${x.u&&/^https?:\/\//.test(x.u)?`<a href="${esc(x.u)}" target="_blank" rel="noopener">↗</a>`:""}</span><select data-js="${n}">${stt.map(s=>`<option ${s===x.s?"selected":""}>${s}</option>`).join("")}</select><button class="btn" data-del="${n}">✕</button></div>`).join(""):`<div class="mu">Nothing tracked yet.</div>`)}
+function render(){document.getElementById("tabs").innerHTML=[["plan","Plan"],["full","Full plan"],["sd","System design"],["dsa","NeetCode 150"],["jobs","Jobs"]].map(([k,n])=>`<button class="${tab===k?"on":""}" data-tab="${k}">${n}</button>`).join("");
+document.getElementById("v").innerHTML={plan,full,sd:sdv,dsa:dsv,jobs}[tab]()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab],[data-act],[data-del]");if(!t)return;
+if(t.dataset.tab){tab=t.dataset.tab;cf="";return render()}
+if(t.dataset.del){st.jobs.splice(+t.dataset.del,1);save();return render()}
+const a=t.dataset.act;
+if(a==="cancel"){cf="";return render()}
+if(a==="catch"){if(cf!=="c"){cf="c";return render()}replan(Math.min(cw(),PW-1));cf="";save();render()}
+else if(a==="reset"){if(cf!=="r"){cf="r";return render()}st={done:{},jobs:[],loc:st.loc,role:st.role};replan(Math.min(cw(),PW-1));cf="";save();render()}
+else if(a==="addjob"){const c=document.getElementById("jc").value.trim(),r=document.getElementById("jr").value.trim();if(!c||!r)return;st.jobs.unshift({c,r,u:document.getElementById("ju").value.trim(),s:"Saved"});save();render()}});
+document.addEventListener("change",e=>{const t=e.target;
+if(t.dataset.id){if(t.checked)st.done[t.dataset.id]=1;else{delete st.done[t.dataset.id];if(st.plan[t.dataset.id]==null)st.plan[t.dataset.id]=cw()}save();render()}
+else if(t.id==="role"){st.role=t.value;save();render()}
+else if(t.id==="loc"){st.loc=t.value.trim()||"Seattle, WA";save();render()}
+else if(t.dataset.js!=null){st.jobs[+t.dataset.js].s=t.value;save()}});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.c){d.open?open.add(d.dataset.c):open.delete(d.dataset.c)}},true);
+render();
+</script>
+</body>
+</html>
